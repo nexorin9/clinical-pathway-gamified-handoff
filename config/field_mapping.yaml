@@ -1,0 +1,163 @@
+# 字段映射配置文件
+# 将不同HIS厂商的字段名映射到标准数据模型
+
+# 标准字段名定义
+standard_fields:
+  patient_id: "患者ID"
+  patient_name: "患者姓名"
+  pathway_id: "路径ID"
+  pathway_name: "路径名称"
+  node_id: "节点ID"
+  node_name: "节点名称"
+  execution_time: "执行时间"
+  execution_result: "执行结果"
+  executor: "执行人"
+  department: "科室"
+  doctor: "主管医生"
+  admission_date: "入院日期"
+  discharge_date: "出院日期"
+  deviation_reason: "偏离原因"
+  notes: "备注"
+
+# HIS厂商字段映射
+his_mappings:
+  # 东软HIS字段映射
+  neusoft:
+    patient_id: ["patient_id", "patid", "patientid", "brxxid"]
+    patient_name: ["patient_name", "patname", "patientname", "brxxmc"]
+    pathway_id: ["pathway_id", "pathid", "route_id", "lcid"]
+    pathway_name: ["pathway_name", "pathname", "route_name", "lcmc"]
+    node_id: ["node_id", "nodeid", "step_id", "jdid"]
+    node_name: ["node_name", "nodename", "step_name", "jdmc"]
+    execution_time: ["execution_time", "exec_time", "oper_time", "zxrq"]
+    execution_result: ["execution_result", "exec_result", "result", "zxjg"]
+    executor: ["executor", "operator", "exec_user", "zxr"]
+    department: ["department", "dept", "ksmc", "ks"]
+    doctor: ["doctor", "attending", "zrys", "ys"]
+    admission_date: ["admission_date", "admit_date", "ryrq", "rydate"]
+    discharge_date: ["discharge_date", "discharge_dt", "cyrq", "cydate"]
+    deviation_reason: ["deviation_reason", "reason", "pyyy", "yy"]
+    notes: ["notes", "memo", "bz", "remark"]
+
+  # 东华HIS字段映射
+  donghua:
+    patient_id: ["patient_id", "patid", "mzhm"]
+    patient_name: ["patient_name", "patname", "xm", "name"]
+    pathway_id: ["pathway_id", "pathid", "lcxh"]
+    pathway_name: ["pathway_name", "pathname", "lcmc"]
+    node_id: ["node_id", "nodeid", "jdxh"]
+    node_name: ["node_name", "nodename", "jdmc"]
+    execution_time: ["execution_time", "zxrqsj", "cjsj"]
+    execution_result: ["execution_result", "zxjg", "zqjl"]
+    executor: ["executor", "zxry", "cjr"]
+    department: ["department", "ksmc", "ks"]
+    doctor: ["doctor", "zrys", "ysxm"]
+    admission_date: ["admission_date", "ryrq", "rydate"]
+    discharge_date: ["discharge_date", "cyrq", "cydate"]
+    deviation_reason: ["deviation_reason", "yy", "plyy"]
+    notes: ["notes", "bz", "memo"]
+
+  # 嘉禾HIS字段映射
+  jiahe:
+    patient_id: ["patient_id", "brh", "brid"]
+    patient_name: ["patient_name", "xm", "brxm"]
+    pathway_id: ["pathway_id", "lcid", "lcbh"]
+    pathway_name: ["pathway_name", "lcmc", "lcmc"]
+    node_id: ["node_id", "jdh", "jd"]
+    node_name: ["node_name", "jdmc", "jd"]
+    execution_time: ["execution_time", "zxsc", "sxrq"]
+    execution_result: ["execution_result", "jg", "zxjg"]
+    executor: ["executor", "zxr", "ry"]
+    department: ["department", "ks", "ksmc"]
+    doctor: ["doctor", "ys", "ysxm"]
+    admission_date: ["admission_date", "ryrq", "rydate"]
+    discharge_date: ["discharge_date", "cyrq", "cydate"]
+    deviation_reason: ["deviation_reason", "yy", "pcfs"]
+    notes: ["notes", "bz", "memo"]
+
+  # 通用/默认映射（适用于字段名较规范的系统）
+  default:
+    patient_id: ["patient_id", "patientId", "patientid"]
+    patient_name: ["patient_name", "patientName", "patientname", "patient_name"]
+    pathway_id: ["pathway_id", "pathwayId", "pathwayid"]
+    pathway_name: ["pathway_name", "pathway_name"]
+    node_id: ["node_id", "nodeId", "nodeid"]
+    node_name: ["node_name", "nodeName", "nodename"]
+    execution_time: ["execution_time", "executionTime", "executetime"]
+    execution_result: ["execution_result", "executionResult", "executionresult"]
+    executor: ["executor", "executor"]
+    department: ["department", "dept", "department"]
+    doctor: ["doctor", "attending_doctor", "responsible_doctor"]
+    admission_date: ["admission_date", "admissionDate", "admissiondate"]
+    discharge_date: ["discharge_date", "dischargeDate", "dischargedate"]
+    deviation_reason: ["deviation_reason", "deviationReason", "deviationreason"]
+    notes: ["notes", "notes", "memo"]
+
+# 日期格式映射
+date_formats:
+  # 标准格式
+  standard:
+    - "%Y-%m-%d %H:%M:%S"
+    - "%Y-%m-%d"
+    - "%Y/%m/%d %H:%M:%S"
+    - "%Y/%m/%d"
+
+  # 中国常用格式
+  chinese:
+    - "%Y年%m月%d日 %H:%M:%S"
+    - "%Y年%m月%d日"
+    - "%Y-%m-%d %H:%M"
+    - "%d/%m/%Y %H:%M:%S"
+
+  # HIS常用格式
+  his:
+    - "%Y%m%d %H%M%S"
+    - "%Y%m%d"
+    - "%d-%m-%Y %H:%M:%S"
+    - "%d-%m-%Y"
+
+# 字段验证规则
+validation_rules:
+  patient_id:
+    required: true
+    max_length: 50
+    pattern: "^[A-Za-z0-9_-]+$"
+
+  pathway_id:
+    required: true
+    max_length: 50
+
+  node_id:
+    required: true
+    max_length: 50
+
+  execution_result:
+    required: true
+    allowed_values:
+      - "completed"
+      - "deviation_early"
+      - "deviation_late"
+      - "not_started"
+      - "missed"
+
+  execution_time:
+    required: false
+    # 如果有值，必须能解析为日期
+
+# 字段类型定义
+field_types:
+  patient_id: string
+  patient_name: string
+  pathway_id: string
+  pathway_name: string
+  node_id: string
+  node_name: string
+  execution_time: datetime
+  execution_result: enum
+  executor: string
+  department: string
+  doctor: string
+  admission_date: datetime
+  discharge_date: datetime
+  deviation_reason: string
+  notes: string

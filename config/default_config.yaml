@@ -1,0 +1,79 @@
+# 默认配置文件
+# 临床路径执行协同打卡系统
+
+version: "1.0"
+
+# 评分规则
+scoring_rules:
+  # 默认评分规则（宽松）
+  default:
+    on_time_score: 100          # 按时完成得分
+    early_deviation_penalty: -20  # 提前偏离扣分
+    late_deviation_penalty: -30   # 超时偏离扣分
+    not_started_penalty: -50     # 未开始扣分
+    missed_penalty: -100         # 遗漏扣分
+
+  # 严格评分规则
+  strict:
+    on_time_score: 100
+    early_deviation_penalty: -30
+    late_deviation_penalty: -50
+    not_started_penalty: -80
+    missed_penalty: -150
+
+# 路径默认配置
+pathway_defaults:
+  time_window:
+    early_tolerance_days: 2      # 提前容忍天数
+    late_tolerance_days: 0       # 超时容忍天数（0表示不允许超时）
+  auto_alert: true               # 自动告警
+  alert_threshold: 0.7          # 告警阈值（完成率低于70%则告警）
+
+# 角色权限
+role_permissions:
+  # 质控办
+  qc:
+    can_view_all: true           # 可查看所有数据
+    can_export: true             # 可导出数据
+    can_view_deviations: true    # 可查看偏离清单
+    allowed_departments: []      # 质控办可查看所有科室
+    allowed_doctors: []           # 质控办可查看所有医生
+
+  # 科室主任
+  department_director:
+    can_view_all: false          # 不可查看所有数据
+    can_export: true             # 可导出数据
+    can_view_deviations: true    # 可查看偏离清单
+    allowed_departments: []      # 需要配置具体科室
+    allowed_doctors: []           # 科室主任可查看本科室所有医生
+
+  # 主管医生
+  doctor:
+    can_view_all: false          # 不可查看所有数据
+    can_export: false            # 不可导出数据
+    can_view_deviations: true     # 可查看本人偏离清单
+    allowed_departments: []
+    allowed_doctors: []           # 只可查看自己
+
+# 显示设置
+display_settings:
+  show_gantt_chart: true         # 显示甘特图
+  show_deviation_list: true      # 显示偏离清单
+  show_team_rankings: true       # 显示战队排行
+  default_time_period: "month"   # 默认时间周期（week/month/quarter）
+  page_size: 20                  # 分页大小
+
+# 数据导出设置
+export_settings:
+  default_format: "json"         # 默认导出格式
+  include_patient_info: false    # 导出时包含患者信息（脱敏）
+  compress: false                # 是否压缩导出文件
+
+# 日志设置
+logging:
+  level: "INFO"                  # 日志级别
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_enabled: true
+  file_path: "logs/config.log"
+  max_size: 10485760             # 10MB
+  backup_count: 5

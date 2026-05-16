@@ -1,0 +1,241 @@
+# 临床路径示例数据
+# 包含3条常见病种的临床路径
+
+pathways:
+  - pathway_id: "CP-001"
+    name: "社区获得性肺炎（CAP）临床路径"
+    disease: "社区获得性肺炎"
+    disease_code: "J18.901"
+    version: "1.0"
+    description: "适用于成人社区获得性肺炎的标准临床路径"
+    applicable_departments: ["呼吸内科", "感染科", "急诊科"]
+    average_length_of_stay: 7
+
+    nodes:
+      - node_id: "CP001-N01"
+        name: "入院评估"
+        node_type: "admission"
+        department: "呼吸内科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 1
+          target_offset: 0
+        key_indicators: ["生命体征", "血常规", "胸片"]
+        prerequisites: []
+        description: "完成入院评估，明确诊断"
+
+      - node_id: "CP001-N02"
+        name: "病原学检查"
+        node_type: "diagnosis"
+        department: "呼吸内科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 2
+          target_offset: 1
+        key_indicators: ["痰培养", "血培养", "呼吸道病原体检测"]
+        prerequisites: ["CP001-N01"]
+        description: "完成病原学检查，指导抗生素选择"
+
+      - node_id: "CP001-N03"
+        name: "抗感染治疗"
+        node_type: "treatment"
+        department: "呼吸内科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 1
+          latest_offset: 3
+          target_offset: 1
+        key_indicators: ["抗生素方案", "体温", "症状"]
+        prerequisites: ["CP001-N01"]
+        description: "根据指南启动抗感染治疗"
+
+      - node_id: "CP001-N04"
+        name: "实验室复查"
+        node_type: "monitoring"
+        department: "呼吸内科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 3
+          latest_offset: 5
+          target_offset: 4
+        key_indicators: ["血常规", "C反应蛋白", "降钙素原"]
+        prerequisites: ["CP001-N03"]
+        description: "评估治疗效果，调整方案"
+
+      - node_id: "CP001-N05"
+        name: "出院评估"
+        node_type: "discharge"
+        department: "呼吸内科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 5
+          latest_offset: 8
+          target_offset: 6
+        key_indicators: ["症状改善", "体温正常", "炎症指标下降"]
+        prerequisites: ["CP001-N04"]
+        description: "评估是否达到出院标准"
+
+  - pathway_id: "CP-002"
+    name: "急性阑尾炎（腹腔镜）临床路径"
+    disease: "急性阑尾炎"
+    disease_code: "K35.900"
+    version: "1.0"
+    description: "适用于急性阑尾炎行腹腔镜切除术的患者"
+    applicable_departments: ["普外科", "急诊科"]
+    average_length_of_stay: 4
+
+    nodes:
+      - node_id: "CP002-N01"
+        name: "入院评估与术前准备"
+        node_type: "admission"
+        department: "普外科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 1
+          target_offset: 0
+        key_indicators: ["体格检查", "血常规", "凝血功能", "心电图"]
+        prerequisites: []
+        description: "完成术前评估和准备"
+
+      - node_id: "CP002-N02"
+        name: "急诊手术"
+        node_type: "treatment"
+        department: "普外科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 1
+          latest_offset: 2
+          target_offset: 1
+        key_indicators: ["手术完成", "术后诊断"]
+        prerequisites: ["CP002-N01"]
+        description: "腹腔镜阑尾切除术"
+
+      - node_id: "CP002-N03"
+        name: "术后监测"
+        node_type: "monitoring"
+        department: "普外科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 1
+          latest_offset: 3
+          target_offset: 2
+        key_indicators: ["生命体征", "腹部体征", "引流液"]
+        prerequisites: ["CP002-N02"]
+        description: "术后密切监测，预防并发症"
+
+      - node_id: "CP002-N04"
+        name: "术后恢复"
+        node_type: "treatment"
+        department: "普外科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 2
+          latest_offset: 4
+          target_offset: 3
+        key_indicators: ["排气", "进食", "活动"]
+        prerequisites: ["CP002-N03"]
+        description: "逐步恢复饮食和活动"
+
+      - node_id: "CP002-N05"
+        name: "出院复查"
+        node_type: "discharge"
+        department: "普外科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 3
+          latest_offset: 5
+          target_offset: 4
+        key_indicators: ["切口愈合", "血常规", "体温"]
+        prerequisites: ["CP002-N04"]
+        description: "评估出院指征，安排复查"
+
+  - pathway_id: "CP-003"
+    name: "计划性剖宫产临床路径"
+    disease: "单胎足月头位剖宫产"
+    disease_code: "O82.000"
+    version: "1.0"
+    description: "适用于足月单胎头位需要剖宫产的孕产妇"
+    applicable_departments: ["产科", "麻醉科"]
+    average_length_of_stay: 5
+
+    nodes:
+      - node_id: "CP003-N01"
+        name: "入院评估"
+        node_type: "admission"
+        department: "产科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: -1
+          latest_offset: 0
+          target_offset: 0
+        key_indicators: ["胎心监护", "宫缩", "骨盆测量"]
+        prerequisites: []
+        description: "评估胎儿状态和手术指征"
+
+      - node_id: "CP003-N02"
+        name: "术前准备"
+        node_type: "treatment"
+        department: "产科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 1
+          target_offset: 0
+        key_indicators: ["备皮", "留置导尿", "建立静脉通路"]
+        prerequisites: ["CP003-N01"]
+        description: "完成术前准备"
+
+      - node_id: "CP003-N03"
+        name: "剖宫产手术"
+        node_type: "treatment"
+        department: "产科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 1
+          target_offset: 0
+        key_indicators: ["手术完成", "新生儿评分"]
+        prerequisites: ["CP003-N02"]
+        description: "子宫下段剖宫产术"
+
+      - node_id: "CP003-N04"
+        name: "术后监测"
+        node_type: "monitoring"
+        department: "产科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 3
+          target_offset: 1
+        key_indicators: ["生命体征", "宫缩", "恶露", "切口"]
+        prerequisites: ["CP003-N03"]
+        description: "术后24小时密切监测"
+
+      - node_id: "CP003-N05"
+        name: "新生儿评估"
+        node_type: "monitoring"
+        department: "产科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 0
+          latest_offset: 2
+          target_offset: 0
+        key_indicators: ["阿普加评分", "哺乳", "疫苗接种"]
+        prerequisites: ["CP003-N03"]
+        description: "新生儿健康评估"
+
+      - node_id: "CP003-N06"
+        name: "出院指导"
+        node_type: "discharge"
+        department: "产科"
+        responsible_doctor: null
+        time_window:
+          earliest_offset: 4
+          latest_offset: 6
+          target_offset: 5
+        key_indicators: ["切口愈合", "子宫复旧", "哺乳指导"]
+        prerequisites: ["CP003-N04", "CP003-N05"]
+        description: "出院健康指导和随访安排"
